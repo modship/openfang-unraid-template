@@ -12,7 +12,7 @@
   <Overview>OpenFang is an open-source Agent Operating System built in Rust. It enables you to spawn and manage autonomous AI agents that run 24/7 on schedules without requiring user prompts. Connect agents to 40+ messaging platforms (Telegram, Discord, Slack, etc.), integrate with 20+ LLM providers, and access 60+ pre-installed expert skills. Features a built-in web dashboard, 140+ API endpoints, and inter-agent communication via OFP networking.</Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:50051]</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/openfang-unraid-template/main/openfang.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/modship/openfang-unraid-template/main/openfang.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/RightNow-AI/openfang/main/public/assets/openfang-logo.png</Icon>
   <ExtraParams/>
   <PostArgs/>
