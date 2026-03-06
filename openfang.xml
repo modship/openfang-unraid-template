@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenFang</Name>
+  <Repository>docker.io/modship/openfang:latest</Repository>
+  <Registry>https://hub.docker.com/r/modship/openfang</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RightNow-AI/openfang/issues</Support>
+  <Project>https://github.com/RightNow-AI/openfang</Project>
+  <Overview>OpenFang is an open-source Agent Operating System built in Rust. It enables you to spawn and manage autonomous AI agents that run 24/7 on schedules without requiring user prompts. Connect agents to 40+ messaging platforms (Telegram, Discord, Slack, etc.), integrate with 20+ LLM providers, and access 60+ pre-installed expert skills. Features a built-in web dashboard, 140+ API endpoints, and inter-agent communication via OFP networking.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:50051]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/openfang-unraid-template/main/openfang.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/RightNow-AI/openfang/main/public/assets/openfang-logo.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>At least one LLM API key (e.g. ANTHROPIC_API_KEY or OPENAI_API_KEY) is required for agent functionality.</Requires>
+
+  <!-- Port: Dashboard and API (default 50051) -->
+  <Config Name="Web UI / API Port" Target="50051" Default="50051" Mode="tcp" Description="Port for the OpenFang dashboard and REST API." Type="Port" Display="always" Required="true" Mask="false">50051</Config>
+
+  <!-- Port: OFP inter-agent network -->
+  <Config Name="OFP Network Port" Target="4200" Default="4200" Mode="tcp" Description="Port for OpenFang Protocol (OFP) inter-agent P2P communication." Type="Port" Display="advanced" Required="false" Mask="false">4200</Config>
+
+  <!-- Path: Persistent data (SQLite database, runtime data) -->
+  <Config Name="Data Path" Target="/data" Default="/mnt/user/appdata/openfang" Mode="rw" Description="Persistent storage for OpenFang database and runtime data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/openfang</Config>
+
+  <!-- Bind API to all interfaces so it's accessible from host -->
+  <Config Name="API Listen Address" Target="OPENFANG_LISTEN" Default="0.0.0.0:50051" Mode="" Description="API server bind address. Must be 0.0.0.0 to be accessible outside the container." Type="Variable" Display="advanced" Required="true" Mask="false">0.0.0.0:50051</Config>
+
+  <!-- LLM Provider API Keys -->
+  <Config Name="Anthropic API Key" Target="ANTHROPIC_API_KEY" Default="" Mode="" Description="API key for Anthropic (Claude). Required if using Anthropic as LLM provider." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="OpenAI API Key" Target="OPENAI_API_KEY" Default="" Mode="" Description="API key for OpenAI. Required if using OpenAI as LLM provider." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Groq API Key" Target="GROQ_API_KEY" Default="" Mode="" Description="API key for Groq. Required if using Groq as LLM provider." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+
+  <!-- Messaging Platform Tokens -->
+  <Config Name="Telegram Bot Token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Bot token for Telegram integration." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Discord Bot Token" Target="DISCORD_BOT_TOKEN" Default="" Mode="" Description="Bot token for Discord integration." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Slack Bot Token" Target="SLACK_BOT_TOKEN" Default="" Mode="" Description="Bot token for Slack integration." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Slack App Token" Target="SLACK_APP_TOKEN" Default="" Mode="" Description="App-level token for Slack Socket Mode." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
